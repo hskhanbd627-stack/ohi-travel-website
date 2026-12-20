@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OHI Travel &amp; Tourism | Riyadh, Saudi Arabia</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Hind Siliguri (for crisp Bangla) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0A2540',
+            navyLight: '#13375D',
+            skyAccent: '#0EA5E9',
+            gold: '#F59E0B',
+            tealDark: '#0D2626',
+            tealCard: '#143333',
+            tealHighlight: '#122940'
+          },
+          fontFamily: {
+            sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+    }
+    .hero-bg {
+      background: linear-gradient(135deg, rgba(10, 37, 64, 0.94) 0%, rgba(19, 55, 93, 0.88) 55%, rgba(13, 38, 38, 0.92) 100%);
+    }
+    .toast-enter {
+      animation: slideIn 0.3s ease-out forwards;
+    }
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-navy text-gold flex items-center justify-center shadow-md">
+          <i class="fa-solid fa-plane-departure text-lg"></i>
+        </div>
+        <div class="leading-tight">
+          <div id="nav-company-name" class="font-extrabold text-navy text-base sm:text-lg tracking-tight">OHI Travel &amp; Tourism</div>
+          <div class="text-[11px] font-medium text-slate-500" data-i18n="nav_sub">Wadi Laban, Riyadh</div>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
+        <a href="#home" class="hover:text-skyAccent transition-colors" data-i18n="nav_home">হোম</a>
+        <a href="#services" class="hover:text-skyAccent transition-colors" data-i18n="nav_services">সেবাসমূহ</a>
+        <a href="#packages" class="hover:text-skyAccent transition-colors" data-i18n="nav_packages">প্যাকেজ ও ভিসা</a>
+        <a href="#contact" class="hover:text-skyAccent transition-colors" data-i18n="nav_contact">যোগাযোগ</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2">
+        <!-- Language Switch -->
+        <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-bold text-navy transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-globe text-skyAccent"></i>
+          <span id="lang-label">EN</span>
+        </button>
+
+        <!-- Admin Button -->
+        <button onclick="openAdminLogin()" class="px-3 py-2 rounded-xl bg-navy hover:bg-navyLight text-white text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-shield-halved text-gold"></i>
+          <span class="hidden sm:inline" data-i18n="nav_admin">অ্যাডমিন</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-bg text-white relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-skyAccent/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Hero Left Text -->
+        <div class="lg:col-span-7 space-y-6">
+          <a href="https://www.google.com/maps/search/?api=1&query=24.6355278,46.5490833" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-gold hover:bg-white/20 transition-colors">
+            <i class="fa-solid fa-location-dot"></i>
+            <span id="hero-address-badge">Wadi Laban, Location 34, Riyadh, KSA</span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
+          </a>
+
+          <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+            বিশ্বস্ত ট্রাভেল, ভিসা ও প্রবাসী সেবার একমাত্র ঠিকানা
+          </h1>
+
+          <p id="hero-subtitle" class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+            এয়ার টিকেট, উমরাহ প্যাকেজ, জাওয়াজাত ও ইকামা সেবা, এবং ইউরোপ-আমেরিকা-কানাডাসহ যেকোনো দেশের টুরিস্ট ভিসা প্রসেসিং—সবকিছু এখন এক ছাদের নিচে।
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#packages" class="px-6 py-3 rounded-xl bg-gold hover:bg-amber-400 text-navy font-bold text-sm transition-all shadow-lg flex items-center gap-2">
+              <i class="fa-solid fa-passport"></i>
+              <span data-i18n="hero_cta_pkg">প্যাকেজ ও ভিসা দেখুন</span>
+            </a>
+            <a id="hero-wa-btn" href="https://wa.me/966500000000" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-all shadow-lg flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span data-i18n="hero_cta_wa">হোয়াটসঅ্যাপে কথা বলুন</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Quotation Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white text-slate-800 rounded-2xl shadow-2xl p-6 border border-slate-100">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-bold text-navy" data-i18n="quote_title">দ্রুত কোটেশন নিন</h2>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <i class="fa-brands fa-whatsapp mr-1"></i>Direct
+              </span>
+            </div>
+
+            <!-- Tabs -->
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl mb-5 text-xs font-bold">
+              <button type="button" onclick="setQuoteTab('flight')" id="tab-flight" class="py-2 rounded-lg bg-navy text-white transition-all" data-i18n="tab_flight">ফ্লাইট</button>
+              <button type="button" onclick="setQuoteTab('visa')" id="tab-visa" class="py-2 rounded-lg text-slate-600 hover:text-navy transition-all" data-i18n="tab_visa">ভিসা / উমরাহ</button>
+              <button type="button" onclick="setQuoteTab('probashi')" id="tab-probashi" class="py-2 rounded-lg text-slate-600 hover:text-navy transition-all" data-i18n="tab_probashi">প্রবাসী সেবা</button>
+            </div>
+
+            <form onsubmit="handleQuoteSubmit(event)" class="space-y-3">
+              <input type="hidden" id="quote-type" value="Flight Ticket" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" id="quote-name" required placeholder="আপনার নাম / Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+                <input type="tel" id="quote-phone" required placeholder="WhatsApp (+966...)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+              </div>
+
+              <div id="quote-route-wrapper">
+                <input type="text" id="quote-route" placeholder="রুট (যেমন: RUH - DAC বা ইউরোপ ভিসা)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="date" id="quote-date" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent text-slate-600" />
+                <input type="text" id="quote-notes" placeholder="বিস্তারিত / নোট (ঐচ্ছিক)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+              </div>
+
+              <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-md">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span data-i18n="quote_submit">হোয়াটসঅ্যাপে কোটেশন পাঠান</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Services Section (01/06 - 06/06 Dark Teal Cards from Screenshot) -->
+  <section id="services" class="py-16 sm:py-20 bg-tealDark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <span class="text-emerald-400 font-bold text-xs uppercase tracking-widest" data-i18n="sec_srv_tag">আমাদের সেবাসমূহ</span>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2" data-i18n="sec_srv_title">সৌদি আরবে পূর্ণাঙ্গ ইমিগ্রেশন, ভিসা ও ভ্রমণ সেবা</h2>
+      </div>
+
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Packages & Visa Processing Section (NO PRICE SEGMENT) -->
+  <section id="packages" class="py-16 sm:py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="text-skyAccent font-bold text-sm uppercase tracking-wider" data-i18n="sec_pkg_tag">জনপ্রিয় প্যাকেজসমূহ</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-navy mt-2" data-i18n="sec_pkg_title">সেরা গন্তব্য ও ভিসা প্রসেসিং</h2>
+        </div>
+        <p class="text-slate-600 max-w-md text-sm" data-i18n="sec_pkg_note">
+          *সর্বশেষ মূল্য ও বিস্তারিত জানতে যেকোনো প্যাকেজের "বিস্তারিত দেখুন" বাটনে ক্লিক করে সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন।
+        </p>
+      </div>
+
+      <div id="packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 sm:py-20 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <!-- Office Info -->
+        <div class="space-y-6">
+          <div>
+            <span class="text-skyAccent font-bold text-sm uppercase tracking-wider" data-i18n="sec_cnt_tag">যোগাযোগ করুন</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-navy mt-2" data-i18n="sec_cnt_title">আমাদের রিয়াদ অফিসে স্বাগতম</h2>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+              <div class="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase" data-i18n="lbl_address">ঠিকানা</div>
+                <a id="contact-address-link" href="https://www.google.com/maps/search/?api=1&query=24.6355278,46.5490833" target="_blank" rel="noopener noreferrer" class="font-semibold text-navy hover:text-skyAccent transition-colors flex items-center gap-1.5 group">
+                  <span id="contact-address">Wadi Laban, Location 34, Riyadh, Saudi Arabia</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-skyAccent transition-colors"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+              <div class="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase" data-i18n="lbl_phone">ফোন ও হোয়াটসঅ্যাপ</div>
+                <div id="contact-phone" class="font-semibold text-navy">+966 50 000 0000</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+              <div class="w-11 h-11 rounded-xl bg-navy text-gold flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-400 uppercase" data-i18n="lbl_email">ইমেইল</div>
+                <div id="contact-email" class="font-semibold text-navy">info@ohitravel.com</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <h3 class="text-xl font-bold text-navy mb-5" data-i18n="cnt_form_title">সরাসরি মেসেজ পাঠান</h3>
+          <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input type="text" id="cnt-name" required placeholder="আপনার নাম / Your Name" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-skyAccent" />
+              <input type="tel" id="cnt-phone" required placeholder="WhatsApp Number" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-skyAccent" />
+            </div>
+            <input type="text" id="cnt-subject" required placeholder="বিষয় (যেমন: ইউরোপ টুরিস্ট ভিসা / ফ্লাইট টিকেট)" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-skyAccent" />
+            <textarea id="cnt-message" rows="4" required placeholder="আপনার প্রশ্ন বা বিস্তারিত লিখুন..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm outline-none focus:border-skyAccent"></textarea>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-md">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span data-i18n="cnt_submit">হোয়াটসঅ্যাপে মেসেজ পাঠান</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy text-slate-300 py-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>&copy; <span id="footer-year">2026</span> <span id="footer-company-name" class="font-bold text-white">OHI Travel &amp; Tourism</span>. All rights reserved.</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=24.6355278,46.5490833" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-gold transition-colors flex items-center gap-1">
+        Wadi Laban, Location 34, Riyadh, Saudi Arabia
+        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Package Details Modal (WhatsApp Price Inquiry) -->
+  <div id="pkg-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+      <button onclick="closePackageModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <span class="text-xs font-bold uppercase tracking-wider text-skyAccent">OHI Travel &amp; Tourism</span>
+      <h3 id="modal-pkg-title" class="text-2xl font-bold text-navy mt-1 mb-2">Package Title</h3>
+      <p id="modal-pkg-desc" class="text-sm text-slate-600 mb-5 pb-4 border-b border-slate-100">Details</p>
+
+      <form onsubmit="handleModalSubmit(event)" class="space-y-3">
+        <input type="text" id="modal-cust-name" required placeholder="আপনার নাম / Your Name" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+        <input type="tel" id="modal-cust-phone" required placeholder="WhatsApp Number (+966...)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>হোয়াটসঅ্যাপে দাম ও বিস্তারিত জানুন</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl relative">
+      <button onclick="closeAdminLogin()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="w-12 h-12 rounded-xl bg-navy text-gold flex items-center justify-center mb-4">
+        <i class="fa-solid fa-lock text-xl"></i>
+      </div>
+      <h3 class="text-xl font-bold text-navy mb-1">অ্যাডমিন লগইন</h3>
+      <p class="text-xs text-slate-500 mb-4">ওয়েবসাইট এডিট ও কোয়ারি দেখতে পাসওয়ার্ড দিন (ডিফল্ট: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-navy">admin123</code>)</p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <input type="password" id="admin-login-password" required placeholder="Password" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-navy hover:bg-navyLight text-white font-bold text-sm transition-colors">
+          লগইন করুন
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div id="admin-dashboard-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-2 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Header -->
+      <div class="bg-navy text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-sliders text-gold"></i>
+          <h3 class="font-bold text-lg">অ্যাডমিন প্যানেল (OHI CMS)</h3>
+        </div>
+        <button onclick="closeAdminDashboard()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex border-b border-slate-200 bg-slate-50 px-4 pt-2 gap-2 overflow-x-auto">
+        <button onclick="switchAdminTab('general')" id="adm-tab-general" class="px-4 py-2.5 text-xs font-bold border-b-2 border-navy text-navy whitespace-nowrap">জেনারেল ইনফো</button>
+        <button onclick="switchAdminTab('packages')" id="adm-tab-packages" class="px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">প্যাকেজ ম্যানেজার</button>
+        <button onclick="switchAdminTab('queries')" id="adm-tab-queries" class="px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">কোয়ারি ইনবক্স (<span id="query-count-badge">0</span>)</button>
+        <button onclick="switchAdminTab('security')" id="adm-tab-security" class="px-4 py-2.5 text-xs font-bold border-b-2 border-transparent text-slate-500 whitespace-nowrap">পাসওয়ার্ড</button>
+      </div>
+
+      <!-- Content -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-6">
+        <!-- General Tab -->
+        <div id="adm-panel-general" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">কোম্পানির নাম</label>
+              <input type="text" id="adm-company-name" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">হোয়াটসঅ্যাপ নম্বর (কোডসহ, যেমন: 966500000000)</label>
+              <input type="text" id="adm-whatsapp" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">ফোন নম্বর (প্রদর্শনের জন্য)</label>
+              <input type="text" id="adm-phone" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">ইমেইল</label>
+              <input type="email" id="adm-email" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">অফিসের ঠিকানা</label>
+            <input type="text" id="adm-address" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">হিরো শিরোনাম (বাংলা)</label>
+              <input type="text" id="adm-hero-title-bn" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Hero Title (English)</label>
+              <input type="text" id="adm-hero-title-en" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Packages Tab -->
+        <div id="adm-panel-packages" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-slate-500">প্যাকেজ এডিট, ডিলিট বা নতুন প্যাকেজ যোগ করুন (প্রাইস হিডেন থাকবে)।</p>
+            <button onclick="addNewPackageField()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> নতুন প্যাকেজ
+            </button>
+          </div>
+          <div id="adm-packages-list" class="space-y-4"></div>
+        </div>
+
+        <!-- Queries Tab -->
+        <div id="adm-panel-queries" class="hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-slate-500">এই ব্রাউজার থেকে সাবমিট করা কোয়ারিসমূহ এখানে সংরক্ষিত থাকে।</p>
+            <button onclick="clearAllQueries()" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold">সব মুছুন</button>
+          </div>
+          <div id="adm-queries-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Security Tab -->
+        <div id="adm-panel-security" class="hidden space-y-4 max-w-md">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">নতুন অ্যাডমিন পাসওয়ার্ড</label>
+            <input type="password" id="adm-new-password" placeholder="নতুন পাসওয়ার্ড লিখুন" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-skyAccent" />
+          </div>
+          <button onclick="changeAdminPassword()" class="px-4 py-2.5 rounded-xl bg-navy hover:bg-navyLight text-white text-xs font-bold">পাসওয়ার্ড আপডেট করুন</button>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="resetToDefaultData()" class="px-4 py-2 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-xs font-bold">
+          রিসেট (Reset to Default)
+        </button>
+        <div class="flex gap-2">
+          <button onclick="closeAdminDashboard()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-bold">বাতিল</button>
+          <button onclick="saveAdminChanges()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+            পরিবর্তন সেভ করুন
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'ohi_travel_data_v3';
+    const QUERIES_KEY = 'ohi_travel_queries_v1';
+    const PASS_KEY = 'ohi_travel_admin_pass';
+
+    let currentLang = 'bn';
+
+    // Default Site Data (No price segment)
+    const defaultSiteData = {
+      companyName: 'OHI Travel & Tourism',
+      address: 'Wadi Laban, Location 34, Riyadh, Saudi Arabia',
+      phone: '+966 50 000 0000',
+      whatsapp: '966500000000',
+      email: 'info@ohitravel.com',
+      heroTitleBn: 'বিশ্বস্ত ট্রাভেল, ভিসা ও প্রবাসী সেবার একমাত্র ঠিকানা',
+      heroTitleEn: 'Your Trusted Partner for Travel, Visa & Expat Services',
+      packages: [
+        {
+          id: 'pkg1',
+          titleBn: 'মক্কা ও মদিনা (সৌদি আরব)',
+          titleEn: 'Makkah & Madinah (Saudi Arabia)',
+          badge: 'উমরাহ স্পেশাল',
+          descBn: 'রিয়াদ থেকে মক্কা ও মদিনা যাতায়াত, হোটেল এবং জিয়ারাহসহ পূর্ণাঙ্গ উমরাহ প্যাকেজ।',
+          descEn: 'Complete Umrah package from Riyadh with transport, Makkah/Madinah hotels, and Ziyarah.',
+          image: 'https://placehold.co/600x400/0A2540/F59E0B?text=Makkah+%26+Madinah'
+        },
+        {
+          id: 'pkg2',
+          titleBn: 'ঢাকা (বাংলাদেশ)',
+          titleEn: 'Dhaka (Bangladesh)',
+          badge: 'জনপ্রিয় রুট',
+          descBn: 'রিয়াদ (RUH) থেকে ঢাকা (DAC) ডিরেক্ট ও কানেক্টিং ফ্লাইটে বিশেষ প্রবাসী ডিসকাউন্ট ভাড়া।',
+          descEn: 'Special expatriate fares for direct and connecting flights from Riyadh (RUH) to Dhaka (DAC).',
+          image: 'https://placehold.co/600x400/13375D/FFFFFF?text=Dhaka,+Bangladesh'
+        },
+        {
+          id: 'pkg3',
+          titleBn: 'ইস্তাম্বুল (তুরস্ক)',
+          titleEn: 'Istanbul (Turkey)',
+          badge: 'ট্যুর ও ভিসা',
+          descBn: 'ইতিহাস ও প্রকৃতির অপূর্ব মেলবন্ধন—৪ রাত / ৫ দিনের বসফরাস ক্রুজ, সিটি ট্যুর ও ভিসা সহায়তা।',
+          descEn: '4 Nights / 5 Days historical getaway featuring Bosphorus Cruise, city tour, and visa assistance.',
+          image: 'https://placehold.co/600x400/0F172A/38BDF8?text=Istanbul,+Turkey'
+        },
+        {
+          id: 'pkg4',
+          titleBn: 'পাকিস্তান (লাহোর/ইসলামাবাদ)',
+          titleEn: 'Pakistan (Lahore/Islamabad)',
+          badge: 'ফ্লাইট ও ট্যুর',
+          descBn: 'রিয়াদ থেকে লাহোর ও ইসলামাবাদে সাশ্রয়ী ফ্লাইট টিকেট এবং পারিবারিক ভ্রমণ প্যাকেজ।',
+          descEn: 'Affordable flight tickets and family tour packages from Riyadh to Lahore and Islamabad.',
+          image: 'https://placehold.co/600x400/065F46/FDE68A?text=Pakistan+Tour'
+        },
+        {
+          id: 'pkg5',
+          titleBn: 'ইন্ডিয়া (দিল্লি/কলকাতা)',
+          titleEn: 'India (Delhi/Kolkata)',
+          badge: 'মেডিকেল ও ট্যুরিস্ট',
+          descBn: 'দিল্লি ও কলকাতার জন্য মেডিকেল ভিসা সহায়তা, ট্যুরিস্ট প্যাকেজ ও সাশ্রয়ী এয়ার টিকেট।',
+          descEn: 'Medical visa assistance, tourist packages, and affordable air tickets to Delhi and Kolkata.',
+          image: 'https://placehold.co/600x400/9A3412/FED7AA?text=India+Delhi+%26+Kolkata'
+        },
+        {
+          id: 'pkg6',
+          titleBn: 'ইউরোপ (শেনজেন টুরিস্ট ভিসা)',
+          titleEn: 'Europe (Schengen Tourist Visa)',
+          badge: 'ভিসা প্রসেসিং',
+          descBn: 'ফ্রান্স, ইতালি, জার্মানি, স্পেনসহ ইউরোপের সকল শেনজেন দেশের টুরিস্ট ভিসা ফাইল প্রসেসিং ও অ্যাপয়েন্টমেন্ট সহায়তা।',
+          descEn: 'Complete tourist visa file processing and appointment assistance for France, Italy, Germany, Spain & all Schengen countries.',
+          image: 'https://placehold.co/600x400/1E3A8A/93C5FD?text=Europe+Schengen+Visa'
+        },
+        {
+          id: 'pkg7',
+          titleBn: 'আমেরিকা (USA টুরিস্ট ভিসা)',
+          titleEn: 'USA (Tourist Visa)',
+          badge: 'ভিসা প্রসেসিং',
+          descBn: 'যুক্তরাষ্ট্রের (B1/B2) টুরিস্ট ভিসার জন্য DS-160 ফর্ম পূরণ, অ্যাপয়েন্টমেন্ট বুকিং এবং ইন্টারভিউ গাইডলাইন সেবা।',
+          descEn: 'DS-160 form filling, interview appointment booking, and full guidance for USA (B1/B2) tourist visas.',
+          image: 'https://placehold.co/600x400/7F1D1D/FCA5A5?text=USA+Tourist+Visa'
+        },
+        {
+          id: 'pkg8',
+          titleBn: 'কানাডা (টুরিস্ট ভিসা)',
+          titleEn: 'Canada (Tourist Visa)',
+          badge: 'ভিসা প্রসেসিং',
+          descBn: 'কানাডা ভিজিটর/টুরিস্ট ভিসার জন্য প্রফেশনাল ডকুমেন্টেশন, বায়োমেট্রিক অ্যাপয়েন্টমেন্ট এবং অনলাইন ফাইল সাবমিশন।',
+          descEn: 'Professional documentation, biometrics appointment, and online file submission for Canada visitor/tourist visas.',
+          image: 'https://placehold.co/600x400/991B1B/FFFFFF?text=Canada+Tourist+Visa'
+        }
+      ]
+    };
+
+    // 6 Service Categories from user's screenshot
+    const serviceCategories = [
+      {
+        num: '01 / 06',
+        titleBn: 'ইমিগ্রেশন ও জাওয়াজাত',
+        titleEn: 'Immigration & Jawazat',
+        itemsBn: [
+          'জাওয়াজাত (ইমিগ্রেশন পাসপোর্ট অফিস) প্রিন্টআউট',
+          'এয়ারপোর্ট প্রিন্টআউট',
+          'মাতলাব (তদন্ত/স্ট্যাটাস) প্রিন্টআউট',
+          'আইনি মামলা ও ভ্রমণ নিষেধাজ্ঞা সংক্রান্ত সেবা',
+          'বালাদিয়া (পৌরসভা) কার্ড'
+        ],
+        itemsEn: [
+          'Jawazat (Passport Office) Printout',
+          'Airport Printout',
+          'Matlab (Status/Investigation) Printout',
+          'Legal Case & Travel Ban Services',
+          'Baladiya (Municipality) Card'
+        ]
+      },
+      {
+        num: '02 / 06',
+        titleBn: 'ইকামা ও নথিপত্র',
+        titleEn: 'Iqama & Documents',
+        itemsBn: [
+          'পাসপোর্ট তথ্য (মালুমাত) সেবা',
+          'ইকামা নম্বর সংক্রান্ত সেবা',
+          'কফিল (স্পনসর) নম্বর সংগ্রহ',
+          'ইকামা কার্ড প্রিন্টিং',
+          'হারানো ইকামা কার্ডের সেবা',
+          '১ বছরের হাতে লেখা তথ্য (মালুমাত)',
+          'ইকামা ইন্স্যুরেন্স'
+        ],
+        itemsEn: [
+          'Passport Information (Malumat)',
+          'Iqama Number Services',
+          'Sponsor (Kafeel) Number Retrieval',
+          'Iqama Card Printing',
+          'Lost Iqama Card Services',
+          '1-Year Handwritten Malumat',
+          'Iqama Medical Insurance'
+        ]
+      },
+      {
+        num: '03 / 06',
+        titleBn: 'ভিসা ও পরিবার',
+        titleEn: 'Visa & Family',
+        itemsBn: [
+          'ফ্যামিলি ভিসা সেবা',
+          'বিভিন্ন দেশের টুরিস্ট ভিসা আবেদন',
+          'গৃহকর্মী (আমিল মানজিল) সেবা',
+          'ভিজিট (জিয়ারা) ভিসার মেয়াদ বৃদ্ধি'
+        ],
+        itemsEn: [
+          'Family Visa Services',
+          'Tourist Visa Applications (Worldwide)',
+          'Domestic Worker (Amil Manzil) Services',
+          'Visit (Ziyara) Visa Extension'
+        ]
+      },
+      {
+        num: '04 / 06',
+        titleBn: 'এক্সিট ও রি-এন্ট্রি',
+        titleEn: 'Exit & Re-Entry',
+        itemsBn: [
+          '“হুরুব” (অনুপস্থিতি) এক্সিট সেবা',
+          '“হুরুব” রি-এক্সিট সেবা',
+          'এক্সিট প্রক্রিয়ার জন্য সাদাদ নম্বর',
+          'রি-এক্সিট (এক্সিট/রি-এন্ট্রি) সেবা',
+          'ভ্রমণ/দেশান্তর সংক্রান্ত সেবা'
+        ],
+        itemsEn: [
+          '“Huroob” Final Exit Services',
+          '“Huroob” Re-Exit Services',
+          'SADAD Number for Exit Process',
+          'Exit / Re-Entry Visa Services',
+          'Travel & Relocation Assistance'
+        ]
+      },
+      {
+        num: '05 / 06',
+        titleBn: 'মেডিকেল ও ড্রাইভিং',
+        titleEn: 'Medical & Driving',
+        highlight: true,
+        itemsBn: [
+          'ড্রাইভিং লাইসেন্স সংক্রান্ত সেবা',
+          'ইকামা মেডিকেল পরীক্ষা',
+          'ড্রাইভিং লাইসেন্স মেডিকেল পরীক্ষা'
+        ],
+        itemsEn: [
+          'Driving License Services',
+          'Iqama Medical Test',
+          'Driving License Medical Test'
+        ]
+      },
+      {
+        num: '06 / 06',
+        titleBn: 'ভ্রমণ ও ডিজিটাল',
+        titleEn: 'Travel & Digital',
+        itemsBn: [
+          'উমরাহ সেবা',
+          'এয়ার টিকেট ও ভ্রমণ সেবা',
+          'বিকাশ (bKash) লেনদেন সেবা'
+        ],
+        itemsEn: [
+          'Umrah Packages & Services',
+          'Air Tickets & Travel Services',
+          'bKash Digital Transfer Services'
+        ]
+      }
+    ];
+
+    const i18n = {
+      bn: {
+        nav_sub: 'Wadi Laban, Riyadh',
+        nav_home: 'হোম',
+        nav_services: 'সেবাসমূহ',
+        nav_packages: 'প্যাকেজ ও ভিসা',
+        nav_contact: 'যোগাযোগ',
+        nav_admin: 'অ্যাডমিন',
+        hero_cta_pkg: 'প্যাকেজ ও ভিসা দেখুন',
+        hero_cta_wa: 'হোয়াটসঅ্যাপে কথা বলুন',
+        quote_title: 'দ্রুত কোটেশন নিন',
+        tab_flight: 'ফ্লাইট',
+        tab_visa: 'ভিসা / উমরাহ',
+        tab_probashi: 'প্রবাসী সেবা',
+        quote_submit: 'হোয়াটসঅ্যাপে কোটেশন পাঠান',
+        sec_srv_tag: 'আমাদের সেবাসমূহ',
+        sec_srv_title: 'সৌদি আরবে পূর্ণাঙ্গ ইমিগ্রেশন, ভিসা ও ভ্রমণ সেবা',
+        sec_pkg_tag: 'জনপ্রিয় প্যাকেজসমূহ',
+        sec_pkg_title: 'সেরা গন্তব্য ও ভিসা প্রসেসিং',
+        sec_pkg_note: '*সর্বশেষ মূল্য ও বিস্তারিত জানতে যেকোনো প্যাকেজের "বিস্তারিত দেখুন" বাটনে ক্লিক করে সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন।',
+        sec_cnt_tag: 'যোগাযোগ করুন',
+        sec_cnt_title: 'আমাদের রিয়াদ অফিসে স্বাগতম',
+        lbl_address: 'ঠিকানা',
+        lbl_phone: 'ফোন ও হোয়াটসঅ্যাপ',
+        lbl_email: 'ইমেইল',
+        cnt_form_title: 'সরাসরি মেসেজ পাঠান',
+        cnt_submit: 'হোয়াটসঅ্যাপে মেসেজ পাঠান',
+        btn_details: 'বিস্তারিত দেখুন'
+      },
+      en: {
+        nav_sub: 'Wadi Laban, Riyadh',
+        nav_home: 'Home',
+        nav_services: 'Services',
+        nav_packages: 'Packages & Visa',
+        nav_contact: 'Contact',
+        nav_admin: 'Admin',
+        hero_cta_pkg: 'View Packages & Visa',
+        hero_cta_wa: 'Chat on WhatsApp',
+        quote_title: 'Get a Quick Quote',
+        tab_flight: 'Flight',
+        tab_visa: 'Visa / Umrah',
+        tab_probashi: 'Expat Services',
+        quote_submit: 'Send Quote via WhatsApp',
+        sec_srv_tag: 'Our Services',
+        sec_srv_title: 'Complete Immigration, Visa & Travel Services in KSA',
+        sec_pkg_tag: 'Popular Packages',
+        sec_pkg_title: 'Top Destinations & Visa Processing',
+        sec_pkg_note: '*To know the latest price and details, click "View Details" on any package and message us on WhatsApp.',
+        sec_cnt_tag: 'Contact Us',
+        sec_cnt_title: 'Visit Our Riyadh Office',
+        lbl_address: 'Address',
+        lbl_phone: 'Phone & WhatsApp',
+        lbl_email: 'Email',
+        cnt_form_title: 'Send Us a Direct Message',
+        cnt_submit: 'Send Message on WhatsApp',
+        btn_details: 'View Details'
+      }
+    };
+
+    let siteData = loadSiteData();
+
+    function loadSiteData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(defaultSiteData));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function renderSite() {
+      // Brand & contact text
+      document.getElementById('nav-company-name').innerText = siteData.companyName;
+      document.getElementById('footer-company-name').innerText = siteData.companyName;
+      document.getElementById('hero-address-badge').innerText = siteData.address;
+      document.getElementById('contact-address').innerText = siteData.address;
+      document.getElementById('contact-phone').innerText = siteData.phone;
+      document.getElementById('contact-email').innerText = siteData.email;
+      document.getElementById('hero-wa-btn').href = `https://wa.me/${siteData.whatsapp.replace(/\D/g, '')}`;
+      document.getElementById('hero-title').innerText = currentLang === 'bn' ? siteData.heroTitleBn : siteData.heroTitleEn;
+
+      // Static i18n
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.innerText = i18n[currentLang][key];
+      });
+      document.getElementById('lang-label').innerText = currentLang === 'bn' ? 'EN' : 'বাংলা';
+
+      renderServices();
+      renderPackages();
+    }
+
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = serviceCategories.map(cat => {
+        const title = currentLang === 'bn' ? cat.titleBn : cat.titleEn;
+        const items = currentLang === 'bn' ? cat.itemsBn : cat.itemsEn;
+        const cardBg = cat.highlight ? 'bg-tealHighlight border-skyAccent/40' : 'bg-tealCard border-white/10';
+        return `
+          <div class="${cardBg} border rounded-2xl p-6 sm:p-7 flex flex-col transition-transform hover:-translate-y-1">
+            <div class="font-mono italic text-sm text-emerald-300/80 mb-5">${cat.num}</div>
+            <h3 class="text-2xl font-bold text-white mb-5">${title}</h3>
+            <ul class="space-y-2.5 text-sm text-slate-200/95">
+              ${items.map(item => `<li class="flex items-start gap-2"><span class="text-emerald-400 shrink-0">—</span><span>${item}</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById('packages-grid');
+      const btnLabel = i18n[currentLang].btn_details;
+      grid.innerHTML = siteData.packages.map(pkg => {
+        const title = currentLang === 'bn' ? pkg.titleBn : pkg.titleEn;
+        const desc = currentLang === 'bn' ? pkg.descBn : pkg.descEn;
+        return `
+          <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-200/80 flex flex-col transition-all">
+            <div class="relative h-44 overflow-hidden bg-navy">
+              <img src="${pkg.image}" alt="${escapeHtml(title)}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/0A2540/FFFFFF?text=OHI+Travel'" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-navy/85 backdrop-blur-sm text-gold text-[11px] font-bold">
+                ${pkg.badge || 'Visa & Tour'}
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="text-lg font-bold text-navy mb-2">${title}</h3>
+              <p class="text-slate-600 text-sm mb-5 flex-1 leading-relaxed">${desc}</p>
+              <button onclick="openPackageModal('${escapeHtml(title)}', '${escapeHtml(desc)}')" class="w-full py-2.5 rounded-xl bg-navy hover:bg-emerald-600 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                <span>${btnLabel}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'bn' ? 'en' : 'bn';
+      renderSite();
+    }
+
+    function setQuoteTab(tab) {
+      const map = { flight: 'Flight Ticket', visa: 'Visa / Umrah', probashi: 'Expat Services' };
+      document.getElementById('quote-type').value = map[tab];
+      ['flight', 'visa', 'probashi'].forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        if (t === tab) {
+          btn.className = 'py-2 rounded-lg bg-navy text-white transition-all';
+        } else {
+          btn.className = 'py-2 rounded-lg text-slate-600 hover:text-navy transition-all';
+        }
+      });
+    }
+
+    function saveQueryAndForwardWhatsApp(queryObj, waText) {
+      try {
+        const existing = JSON.parse(localStorage.getItem(QUERIES_KEY) || '[]');
+        existing.unshift(queryObj);
+        localStorage.setItem(QUERIES_KEY, JSON.stringify(existing));
+      } catch (e) {}
+
+      const cleanWa = siteData.whatsapp.replace(/\D/g, '');
+      const waUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent(waText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      const type = document.getElementById('quote-type').value;
+      const name = document.getElementById('quote-name').value.trim();
+      const phone = document.getElementById('quote-phone').value.trim();
+      const route = document.getElementById('quote-route').value.trim() || '-';
+      const date = document.getElementById('quote-date').value || '-';
+      const notes = document.getElementById('quote-notes').value.trim() || '-';
+
+      const queryObj = {
+        id: 'q_' + Date.now(),
+        source: 'Hero Quote Form',
+        name, phone, service: type, route, date, notes,
+        timestamp: new Date().toLocaleString()
+      };
+
+      const waText =
+        `Hello ${siteData.companyName},\n` +
+        `New Quote Request:\n` +
+        `• Service: ${type}\n` +
+        `• Name: ${name}\n` +
+        `• Phone: ${phone}\n` +
+        `• Route/Details: ${route}\n` +
+        `• Preferred Date: ${date}\n` +
+        `• Notes: ${notes}`;
+
+      saveQueryAndForwardWhatsApp(queryObj, waText);
+      showToast(currentLang === 'bn' ? 'আপনার কোটেশনটি সেভ হয়েছে এবং হোয়াটসঅ্যাপে পাঠানো হচ্ছে!' : 'Quote saved and forwarded to WhatsApp!', 'success');
+      e.target.reset();
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('cnt-name').value.trim();
+      const phone = document.getElementById('cnt-phone').value.trim();
+      const subject = document.getElementById('cnt-subject').value.trim();
+      const message = document.getElementById('cnt-message').value.trim();
+
+      const queryObj = {
+        id: 'q_' + Date.now(),
+        source: 'Contact Form',
+        name, phone, service: subject, route: '-', date: '-', notes: message,
+        timestamp: new Date().toLocaleString()
+      };
+
+      const waText =
+        `Hello ${siteData.companyName},\n` +
+        `Contact Message:\n` +
+        `• Name: ${name}\n` +
+        `• Phone: ${phone}\n` +
+        `• Subject: ${subject}\n` +
+        `• Message: ${message}`;
+
+      saveQueryAndForwardWhatsApp(queryObj, waText);
+      showToast(currentLang === 'bn' ? 'আপনার মেসেজটি হোয়াটসঅ্যাপে পাঠানো হচ্ছে!' : 'Message forwarded to WhatsApp!', 'success');
+      e.target.reset();
+    }
+
+    // Package Modal
+    function openPackageModal(title, desc) {
+      document.getElementById('modal-pkg-title').innerText = title;
+      document.getElementById('modal-pkg-desc').innerText = desc;
+      const modal = document.getElementById('pkg-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePackageModal() {
+      const modal = document.getElementById('pkg-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleModalSubmit(e) {
+      e.preventDefault();
+      const pkgTitle = document.getElementById('modal-pkg-title').innerText;
+      const name = document.getElementById('modal-cust-name').value.trim();
+      const phone = document.getElementById('modal-cust-phone').value.trim();
+
+      const queryObj = {
+        id: 'q_' + Date.now(),
+        source: 'Package Modal',
+        name, phone, service: pkgTitle, route: '-', date: '-', notes: 'Price & details inquiry via WhatsApp',
+        timestamp: new Date().toLocaleString()
+      };
+
+      const waText =
+        `Hello ${siteData.companyName},\n` +
+        `I would like to know the latest price & details for:\n` +
+        `• Service/Package: ${pkgTitle}\n` +
+        `• Name: ${name}\n` +
+        `• Phone/WhatsApp: ${phone}`;
+
+      saveQueryAndForwardWhatsApp(queryObj, waText);
+      closePackageModal();
+      showToast(currentLang === 'bn' ? 'দাম জানতে আপনার অনুরোধটি হোয়াটসঅ্যাপে পাঠানো হচ্ছে!' : 'Inquiry forwarded to WhatsApp!', 'success');
+      e.target.reset();
+    }
+
+    // Toast Notification
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-red-600 text-white' : 'bg-navy text-white';
+      const toast = document.createElement('div');
+      toast.className = `toast-enter pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2 ${colors}`;
+      toast.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info'}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+
+    // Admin Panel Functions
+    function getAdminPassword() {
+      return localStorage.getItem(PASS_KEY) || 'admin123';
+    }
+
+    function openAdminLogin() {
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('admin-login-password').value = '';
+    }
+
+    function closeAdminLogin() {
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('admin-login-password').value;
+      if (input === getAdminPassword()) {
+        closeAdminLogin();
+        openAdminDashboard();
+      } else {
+        showToast('ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।', 'error');
+      }
+    }
+
+    function openAdminDashboard() {
+      populateAdminForm();
+      const modal = document.getElementById('admin-dashboard-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminDashboard() {
+      const modal = document.getElementById('admin-dashboard-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAdminTab(tab) {
+      ['general', 'packages', 'queries', 'security'].forEach(t => {
+        document.getElementById('adm-panel-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('adm-tab-' + t);
+        if (t === tab) {
+          btn.classList.add('border-navy', 'text-navy');
+          btn.classList.remove('border-transparent', 'text-slate-500');
+        } else {
+          btn.classList.remove('border-navy', 'text-navy');
+          btn.classList.add('border-transparent', 'text-slate-500');
+        }
+      });
+      if (tab === 'queries') renderAdminQueries();
+    }
+
+    function populateAdminForm() {
+      document.getElementById('adm-company-name').value = siteData.companyName;
+      document.getElementById('adm-whatsapp').value = siteData.whatsapp;
+      document.getElementById('adm-phone').value = siteData.phone;
+      document.getElementById('adm-email').value = siteData.email;
+      document.getElementById('adm-address').value = siteData.address;
+      document.getElementById('adm-hero-title-bn').value = siteData.heroTitleBn;
+      document.getElementById('adm-hero-title-en').value = siteData.heroTitleEn;
+      renderAdminPackagesList();
+      renderAdminQueries();
+    }
+
+    function renderAdminPackagesList() {
+      const list = document.getElementById('adm-packages-list');
+      list.innerHTML = siteData.packages.map((pkg, idx) => `
+        <div class="adm-pkg-card p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3" data-idx="${idx}">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-navy">প্যাকেজ #${idx + 1}</span>
+            <button type="button" onclick="deletePackageField(${idx})" class="text-xs font-bold text-red-600 hover:underline">ডিলিট</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">নাম (বাংলা)</label>
+              <input type="text" data-field="titleBn" value="${escapeHtml(pkg.titleBn)}" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm outline-none focus:border-skyAccent" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Title (English)</label>
+              <input type="text" data-field="titleEn" value="${escapeHtml(pkg.titleEn)}" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm outline-none focus:border-skyAccent" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">ব্যাজ (যেমন: ভিসা প্রসেসিং)</label>
+              <input type="text" data-field="badge" value="${escapeHtml(pkg.badge)}" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm outline-none focus:border-skyAccent" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">ছবির URL</label>
+              <input type="text" data-field="image" value="${escapeHtml(pkg.image)}" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm outline-none focus:border-skyAccent" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">বিবরণ (বাংলা)</label>
+              <textarea data-field="descBn" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm outline-none focus:border-skyAccent">${pkg.descBn || ''}</textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">Description (English)</label>
+              <textarea data-field="descEn" rows="2" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm outline-none focus:border-skyAccent">${pkg.descEn || ''}</textarea>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function syncPackagesFromAdminDOM() {
+      const cards = document.querySelectorAll('.adm-pkg-card');
+      cards.forEach((card, idx) => {
+        if (!siteData.packages[idx]) return;
+        card.querySelectorAll('[data-field]').forEach(input => {
+          siteData.packages[idx][input.getAttribute('data-field')] = input.value;
+        });
+      });
+    }
+
+    function addNewPackageField() {
+      syncPackagesFromAdminDOM();
+      siteData.packages.push({
+        id: 'pkg_' + Date.now(),
+        titleBn: 'নতুন প্যাকেজ',
+        titleEn: 'New Package',
+        badge: 'New',
+        descBn: 'এই প্যাকেজের বিস্তারিত বিবরণ এখানে লিখুন।',
+        descEn: 'Write package description here.',
+        image: 'https://placehold.co/600x400/0A2540/F59E0B?text=New+Package'
+      });
+      renderAdminPackagesList();
+      showToast('নতুন প্যাকেজ যোগ করা হয়েছে! সেভ করতে "পরিবর্তন সেভ করুন" ক্লিক করুন।', 'info');
+    }
+
+    function deletePackageField(idx) {
+      syncPackagesFromAdminDOM();
+      siteData.packages.splice(idx, 1);
+      renderAdminPackagesList();
+    }
+
+    function saveAdminChanges() {
+      syncPackagesFromAdminDOM();
+      siteData.companyName = document.getElementById('adm-company-name').value.trim();
+      siteData.whatsapp = document.getElementById('adm-whatsapp').value.trim();
+      siteData.phone = document.getElementById('adm-phone').value.trim();
+      siteData.email = document.getElementById('adm-email').value.trim();
+      siteData.address = document.getElementById('adm-address').value.trim();
+      siteData.heroTitleBn = document.getElementById('adm-hero-title-bn').value.trim();
+      siteData.heroTitleEn = document.getElementById('adm-hero-title-en').value.trim();
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(siteData));
+      renderSite();
+      closeAdminDashboard();
+      showToast('সকল পরিবর্তন সফলভাবে সেভ হয়েছে!', 'success');
+    }
+
+    function resetToDefaultData() {
+      localStorage.removeItem(STORAGE_KEY);
+      siteData = JSON.parse(JSON.stringify(defaultSiteData));
+      populateAdminForm();
+      renderSite();
+      showToast('ডিফল্ট ডেটা রিস্টোর করা হয়েছে!', 'info');
+    }
+
+    function changeAdminPassword() {
+      const newPass = document.getElementById('adm-new-password').value.trim();
+      if (newPass.length < 4) {
+        showToast('পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে।', 'error');
+        return;
+      }
+      localStorage.setItem(PASS_KEY, newPass);
+      document.getElementById('adm-new-password').value = '';
+      showToast('অ্যাডমিন পাসওয়ার্ড আপডেট হয়েছে!', 'success');
+    }
+
+    function renderAdminQueries() {
+      const list = document.getElementById('adm-queries-list');
+      const queries = JSON.parse(localStorage.getItem(QUERIES_KEY) || '[]');
+      document.getElementById('query-count-badge').innerText = queries.length;
+
+      if (queries.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-sm text-slate-400">এখনো কোনো কোয়ারি পাওয়া যায়নি।</div>`;
+        return;
+      }
+
+      list.innerHTML = queries.map(q => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-sm space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-navy">${q.name} <span class="text-xs font-normal text-slate-500">(${q.phone})</span></span>
+            <span class="text-[11px] text-slate-400">${q.timestamp}</span>
+          </div>
+          <div class="text-xs font-semibold text-emerald-700">${q.source} • ${q.service}</div>
+          <div class="text-xs text-slate-600">${q.notes}</div>
+        </div>
+      `).join('');
+    }
+
+    function clearAllQueries() {
+      localStorage.removeItem(QUERIES_KEY);
+      renderAdminQueries();
+      showToast('সব কোয়ারি মুছে ফেলা হয়েছে।', 'info');
+    }
+
+    // Initialize
+    window.onload = function () {
+      document.getElementById('footer-year').innerText = new Date().getFullYear();
+      renderSite();
+    };
+  </script>
+</body>
+</html>
